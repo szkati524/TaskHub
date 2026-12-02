@@ -6,7 +6,7 @@ import jakarta.validation.ConstraintValidatorContext;
 import java.util.List;
 
 public class CategoryValidator implements ConstraintValidator<ValidCategory,String> {
-    private static final List<String> ALLOWED_CATEGORIES = List.of("Backend","Frontend","Devops","Other");
+    private static final List<String> ALLOWED_CATEGORIES = List.of("Backend","Frontend","DevOps","Other");
     @Override
     public boolean isValid(String value, ConstraintValidatorContext context) {
        if (value == null){
