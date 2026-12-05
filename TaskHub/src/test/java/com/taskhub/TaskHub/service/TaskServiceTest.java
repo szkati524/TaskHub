@@ -8,6 +8,7 @@ import com.taskhub.TaskHub.enums.Role;
 import com.taskhub.TaskHub.enums.TaskPriority;
 import com.taskhub.TaskHub.enums.TaskStatus;
 import com.taskhub.TaskHub.exception.ResourceNotFoundException;
+import com.taskhub.TaskHub.metrics.TaskMetrics;
 import com.taskhub.TaskHub.repository.TaskRepository;
 import com.taskhub.TaskHub.repository.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
@@ -36,6 +37,8 @@ public class TaskServiceTest {
 
     @Mock
     private UserRepository userRepository;
+    @Mock
+    private TaskMetrics taskMetrics;
 
     @InjectMocks
     private TaskService taskService;

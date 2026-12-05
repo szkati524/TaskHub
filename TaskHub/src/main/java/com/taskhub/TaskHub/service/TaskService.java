@@ -7,6 +7,7 @@ import com.taskhub.TaskHub.entity.User;
 import com.taskhub.TaskHub.enums.Role;
 import com.taskhub.TaskHub.enums.TaskStatus;
 import com.taskhub.TaskHub.exception.ResourceNotFoundException;
+import com.taskhub.TaskHub.metrics.TaskMetrics;
 import com.taskhub.TaskHub.repository.TaskRepository;
 import com.taskhub.TaskHub.repository.UserRepository;
 import jakarta.persistence.EntityNotFoundException;
@@ -26,6 +27,7 @@ import java.util.stream.Collectors;
 public class TaskService {
     private final TaskRepository taskRepository;
     private final UserRepository userRepository;
+    private final TaskMetrics taskMetrics;
 
     @Transactional
     public TaskResponseDto createTask(TaskRequestDto dto){
@@ -41,6 +43,7 @@ public class TaskService {
            task.setAssignee(assignee);
        }
        Task savedTask = taskRepository.save(task);
+       taskMetrics.incrementTasksCreated();
        return toDto(savedTask);
     }
     public TaskResponseDto findById(Long id){
