@@ -41,6 +41,7 @@ export interface TaskResponse{
     updatedAt: string | null;
     assigneeId:number | null;
     assigneeUsername: string | null;
+    reporterUsername: string | null;
 }
 export interface CommentRequest {
     content:string;

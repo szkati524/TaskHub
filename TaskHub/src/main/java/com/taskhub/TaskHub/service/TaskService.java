@@ -15,6 +15,8 @@ import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -37,10 +39,16 @@ public class TaskService {
        task.setPriority(dto.priority());
        task.setCategory(dto.category());
        task.setStatus(TaskStatus.OPEN);
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication != null && authentication.isAuthenticated() && !"anonymousUser".equals(authentication.getName())) {
+            userRepository.findByUsername(authentication.getName())
+                    .ifPresent(task::setReporter);
+        }
        if (dto.assigneeId() != null){
            User assignee = userRepository.findById(dto.assigneeId())
                    .orElseThrow(() -> new ResourceNotFoundException("Nie znaleziono użytkownika o ID: " + dto.assigneeId()) );
            task.setAssignee(assignee);
+
        }
        Task savedTask = taskRepository.save(task);
        taskMetrics.incrementTasksCreated();
@@ -134,7 +142,8 @@ public class TaskService {
                 task.getCreatedAt(),
                 task.getUpdatedAt(),
                task.getAssignee() != null ? task.getAssignee().getId() : null,
-               task.getAssignee() != null ? task.getAssignee().getUsername() : null
+               task.getAssignee() != null ? task.getAssignee().getUsername() : null,
+               task.getReporter() != null ? task.getReporter().getUsername() : null
         );
     }
     private Task toEntity(TaskRequestDto dto){

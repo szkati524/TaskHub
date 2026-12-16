@@ -14,5 +14,6 @@ public record TaskResponseDto(Long id,
                               LocalDateTime createdAt,
                               LocalDateTime updatedAt,
                               Long assigneeId,
-                              String assigneeUsername) {
+                              String assigneeUsername,
+                              String reporterUsername  ) {
 }

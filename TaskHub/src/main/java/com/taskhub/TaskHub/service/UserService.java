@@ -30,6 +30,12 @@ public class UserService {
        User user = new User();
        user.setUsername(dto.username());
        user.setEmail(dto.email());
+       user.setRole(dto.role() != null ? dto.role() : Role.ROLE_EMPLOYEE);
+       if (dto.password() != null && !dto.password().isBlank()) {
+           user.setPassword(passwordEncoder.encode(dto.password()));
+       } else {
+           throw new IllegalArgumentException("Hasło jest wymagane");
+       }
        User savedUser = userRepository.save(user);
        return toDto(savedUser);
    }
