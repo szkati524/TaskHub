@@ -79,6 +79,7 @@ public class SecurityConfig {
             "OPTIONS"
     ));
     configuration.setAllowCredentials(true);
+    configuration.setAllowedHeaders(List.of("Authorization","Content-Type"));
     UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
     source.registerCorsConfiguration("/**",configuration);
     return source;

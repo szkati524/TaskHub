@@ -1,29 +1,67 @@
 import { Navigate,Route,Routes } from "react-router-dom";
 import { MainLayout } from "./layouts/MainLayout";
 import { HomePage } from "./pages/HomePage";
+import { TasksPage } from "./pages/TasksPage";
+import { MyTasksPage } from "./pages/MyTasksPage";
+import { AuthProvider,useAuth } from "./context/AuthContext";
+import { ProfilePage } from "./pages/ProfilePage";
+import { LoginPage } from "./pages/LoginPage";
+import { ProtectedRoute } from "./components/ProtectedRoute";
 
-function PlaceholderPage({title}: {title:string}) {
-  return(
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-      <h2 className="text-xl font-semibold text-slate-900">{title}</h2>
-      <p className="mt-2 text-sm text-slate-600">
-        Ten widok dodamy w kolejnym kroku.
-      </p>
-    </div>
-  );
-}
-export function App(){
-  return(
-    <Routes>
-      <Route element={<MainLayout />}>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/tasks" element={<PlaceholderPage title="Zadania" />} />
-      <Route path="/my-tasks" element={<PlaceholderPage title="Twoje zadania" />} />
-      <Route path="/profile" element={<PlaceholderPage title="Twój profil" />} />
-      <Route path="*" element={<Navigate to="/" replace />} />
-      
+function AppRoutes() { 
+  const { user, isAuthenticated } = useAuth(); 
+
+  return ( 
+    <Routes> 
+      <Route element={<MainLayout />}> 
+        <Route 
+          path="/"
+          element={
+            <ProtectedRoute> 
+              <HomePage user={user ?? undefined} /> 
+            </ProtectedRoute>
+          }
+        />
+        <Route 
+          path="/tasks"
+          element={
+            <ProtectedRoute> 
+              <TasksPage currentUsername={user?.username} currentRole={user?.role} /> 
+            </ProtectedRoute>
+          }
+        />
+        <Route 
+          path="/my-tasks"
+          element={
+            <ProtectedRoute> 
+              <MyTasksPage currentUsername={user?.username} /> 
+            </ProtectedRoute>
+          }
+        />
+        <Route 
+          path="/profile"
+          element={
+            <ProtectedRoute> 
+              <ProfilePage /> 
+            </ProtectedRoute>
+          }
+        />
+        <Route 
+          path="/login"
+          element={isAuthenticated ? <Navigate to="/" replace /> : <LoginPage />}
+        />
+        <Route path="*" element={<Navigate to="/" replace />} /> 
       </Route>
     </Routes>
-  );
-}
-export default App;
+  ); 
+} 
+
+export function App() { 
+  return (
+    <AuthProvider> 
+      <AppRoutes /> 
+    </AuthProvider>
+  ); 
+} 
+
+export default App; 

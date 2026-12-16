@@ -1,3 +1,4 @@
+import type { Role } from "./model";
 export type NavTabKey = 'tasks' | 'my-tasks' | 'profile';
 
 export interface NavItem {
@@ -6,7 +7,6 @@ export interface NavItem {
     to: string;
 }
 export interface UserGreetingInfo{
-    firstName?:string;
-    lastName?:string;
     username?:string;
+    role?:Role;
 }

@@ -51,3 +51,9 @@ export interface CommentResponse {
     createdAt:string;
     authorUsername:string;
 }
+export interface UserRequest{
+    username:string;
+    password:string;
+    email:string;
+    role?:Role;
+}
