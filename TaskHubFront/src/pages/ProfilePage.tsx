@@ -10,6 +10,7 @@ import { useAuth } from '../context/AuthContext';
 import type { Role, UserRequest, UserResponse } from '../types/model';
 
 const AVAILABLE_ROLES: Role[] = ['ROLE_EMPLOYEE', 'ROLE_PM', 'ROLE_ADMIN'];
+const DELETED_USERNAME = 'deleted_user'; 
 
 export function ProfilePage() {
   const { user: authUser, logout } = useAuth();
@@ -250,6 +251,8 @@ export function ProfilePage() {
       </section>
     );
   }
+
+  const visibleUsers = allUsers.filter((u) => u.username !== DELETED_USERNAME); 
 
   return (
     <section className="space-y-6">
@@ -500,7 +503,7 @@ export function ProfilePage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {allUsers.map((item) => {
+                {visibleUsers.map((item) => { 
                   const isEditingRow = editingUserId === item.id;
 
                   return (
