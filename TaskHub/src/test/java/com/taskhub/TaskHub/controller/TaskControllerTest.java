@@ -66,7 +66,8 @@ public class TaskControllerTest {
                 now,
                 now,
                 5L,
-                "jan_kowalski"
+                "jan_kowalski",
+                "anna nowak"
         );
     }
 
